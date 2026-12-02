@@ -1,0 +1,147 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FORTIS</title>
+    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>FORTIS</h2>
+        <a href="/" class="active">Dashboard</a>
+        <a href="/customers/">Customers</a>
+        <a href="/accounts/">Accounts</a>
+        <a href="/transactions/">Transactions</a>
+        <a href="/deposit/">Deposit</a>
+        <a href="/withdraw/">Withdraw</a>
+        <a href="/transfer/">Transfer</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your banking management system.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p><span class="count-up" data-target="{{ total_customers }}">0</span></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Accounts</h3>
+                <p><span class="count-up" data-target="{{ total_accounts }}">0</span></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p><span class="count-up" data-target="{{ total_transactions }}">0</span></p>
+            </div>
+
+           <div class="stat-card">
+               <h3>Total Balance</h3>
+               <p>₹<span class="count-up" data-target="{{ total_balance }}" data-decimals="2">0</span></p>
+            </div>
+
+        </section>
+
+        <section class="transactions-section">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for transaction in recent_transactions %}
+                    <tr>
+                        <td>{{ transaction.transaction_id }}</td>
+                        <td>{{ transaction.transaction_type }}</td>
+                        <td>₹{{ transaction.amount }}</td>
+                        <td>{{ transaction.transaction_date|date:"d M Y, h:i A" }}</td>
+                        <td>
+                            <span class="status">
+                                {{ transaction.transaction_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No transactions available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll(".count-up");
+
+    counters.forEach(counter => {
+
+        const target = parseFloat(counter.dataset.target) || 0;
+        const decimals = parseInt(counter.dataset.decimals || 0);
+        const duration = 1600;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            const currentValue = target * easedProgress;
+
+            counter.textContent = currentValue.toLocaleString("en-IN", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw | FORTIS</title>
+    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>FORTIS</h2>
+        <a href="/">Dashboard</a>
+        <a href="/customers/">Customers</a>
+        <a href="/accounts/">Accounts</a>
+        <a href="/transactions/">Transactions</a>
+        <a href="/deposit/">Deposit</a>
+        <a href="/withdraw/" class="active">Withdraw</a>
+        <a href="/transfer/">Transfer</a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Withdraw Money</h1>
+                <p>Withdraw money from an existing bank account.</p>
+            </div>
+        </header>
+
+        <section class="transactions-section">
+
+            <h2>Withdrawal Details</h2>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p class="message-{{ message.tags }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label for="account_id">Select Account</label>
+                <select name="account_id" id="account_id" required>
+                    <option value="">Choose an account</option>
+
+                    {% for account in accounts %}
+                        <option value="{{ account.account_id }}">
+                            {{ account.account_number }} -
+                            {{ account.customer.first_name }}
+                            {{ account.customer.last_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <br><br>
+
+                <label for="amount">Withdrawal Amount (₹)</label>
+                <input
+                    type="number"
+                    name="amount"
+                    id="amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Submit Withdrawal</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

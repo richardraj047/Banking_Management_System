@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts | FORTIS</title>
+    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>FORTIS</h2>
+        <a href="/">Dashboard</a>
+        <a href="/customers/">Customers</a>
+        <a href="/accounts/" class="active">Accounts</a>
+        <a href="/transactions/">Transactions</a>
+        <a href="/deposit/">Deposit</a>
+        <a href="/withdraw/">Withdraw</a>
+        <a href="/transfer/">Transfer</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Accounts</h1>
+                <p>View all bank accounts and their details.</p>
+            </div>
+        </header>
+
+        <section class="transactions-section">
+
+            <h2>Account Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Account ID</th>
+                        <th>Customer</th>
+                        <th>Account Number</th>
+                        <th>Account Type</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for account in accounts %}
+                    <tr>
+                        <td>{{ account.account_id }}</td>
+                        <td>{{ account.customer.first_name }} {{ account.customer.last_name }}</td>
+                        <td>{{ account.account_number }}</td>
+                        <td>{{ account.account_type }}</td>
+                        <td>₹{{ account.balance }}</td>
+                        <td>
+                            <span class="status">
+                                {{ account.account_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No accounts found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | FORTIS</title>
+    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>FORTIS</h2>
+       <a href="/">Dashboard</a>
+       <a href="/customers/" class="active">Customers</a>
+       <a href="/accounts/">Accounts</a>
+       <a href="/transactions/">Transactions</a>
+       <a href="/deposit/">Deposit</a>
+       <a href="/withdraw/">Withdraw</a>
+       <a href="/transfer/">Transfer</a>
+       <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Customers</h1>
+                <p>View all registered bank customers.</p>
+            </div>
+        </header>
+
+        <section class="transactions-section">
+
+            <h2>Customer Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.customer_id }}</td>
+                        <td>{{ customer.first_name }}</td>
+                        <td>{{ customer.last_name }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>{{ customer.gender }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No customers found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

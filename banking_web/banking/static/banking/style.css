@@ -1,0 +1,749 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #1e293b;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #111827;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+/* FORTIS - Premium Sidebar Navigation */
+
+.sidebar a {
+    position: relative;
+    border-radius: 8px;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                padding-left 0.3s ease;
+}
+
+.sidebar a.active {
+    background: linear-gradient(
+        90deg,
+        rgba(37, 99, 235, 0.28),
+        rgba(37, 99, 235, 0.08)
+    );
+    color: #60a5fa;
+    border-left: 3px solid #3b82f6;
+    padding-left: 17px;
+}
+
+.sidebar a:hover {
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+}
+
+/* FORTIS - Premium Dashboard Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 0 20px 0;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    position: relative;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #0f172a;
+}
+
+.header p {
+    color: #475569;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+/* FORTIS - Premium Statistics Cards */
+
+.stat-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #3b82f6;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.3px;
+}
+
+
+
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* FORTIS - Premium Transactions Panel */
+.transactions-section {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+/* FORTIS - Transactions Section Heading */
+.transactions-section h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 22px;
+    letter-spacing: 0.2px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* FORTIS - Premium Table Styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: #f1f5f9;
+}
+
+td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.status {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-section {
+        overflow-x: auto;
+    }
+}
+
+
+
+
+
+/* Transaction Form Styling */
+
+.transactions-section form {
+    max-width: 550px;
+    margin-top: 25px;
+}
+
+.transactions-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.transactions-section input,
+.transactions-section select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background-color: #1f2937;
+    color: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.transactions-section input:focus,
+.transactions-section select:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+}
+
+.transactions-section button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.transactions-section button:hover {
+    background-color: #1d4ed8;
+}
+
+
+
+
+
+/* Success and Error Notifications */
+
+.messages {
+    margin: 15px 0;
+}
+
+.message-success {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #14532d;
+    color: #bbf7d0;
+    border: 1px solid #166534;
+}
+
+.message-error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #991b1b;
+}
+
+
+
+
+/* BankCore Login Page */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background:
+    radial-gradient(
+        circle at 20% 30%,
+        rgba(37, 99, 235, 0.16),
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 80% 70%,
+        rgba(59, 130, 246, 0.12),
+        transparent 40%
+    ),
+    #0b1120;
+    background-size: 150% 150%;
+    animation: fortisAmbient 12s ease-in-out infinite alternate;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-brand h1 {
+    margin: 0;
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.login-brand p {
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+.login-heading {
+    margin-bottom: 25px;
+}
+
+.login-heading h2 {
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.login-heading p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.login-field {
+    margin-bottom: 20px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 13px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background-color: #1d4ed8;
+}
+
+.error-message {
+    padding: 12px;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+
+
+
+/* FORTIS - Sidebar Animations */
+
+.sidebar a {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                padding-left 0.25s ease;
+}
+
+.sidebar a:hover {
+    padding-left: 25px;
+}
+
+/* FORTIS - Sidebar Logout Button */
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
+    background: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 8px;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.sidebar button:hover {
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+
+
+/* FORTIS - Premium Dashboard Cards */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.12);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(59, 130, 246, 0.12),
+        transparent
+    );
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(59, 130, 246, 0.65);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18),
+                0 0 15px rgba(59, 130, 246, 0.12);
+}
+
+.stat-card:hover::before {
+    left: 100%;
+}
+
+
+
+/* FORTIS - Button Animations */
+
+button {
+    transition: background-color 0.25s ease,
+                transform 0.2s ease,
+                box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+
+/* FORTIS - Premium Floating Entrance */
+
+.premium-login {
+    animation: fortisLoginEnter 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: center;
+}
+
+@keyframes fortisLoginEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(45px) scale(0.92);
+        filter: blur(8px);
+    }
+
+    65% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+
+/* FORTIS - Notification Animations */
+
+.message-success,
+.message-error {
+    animation: fortisMessageIn 0.4s ease-out;
+}
+
+@keyframes fortisMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* FORTIS - Premium Page Entrance */
+
+.main-content {
+    animation: fortisPageEnter 0.55s ease-out both;
+}
+
+@keyframes fortisPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* FORTIS - Premium Gradient Buttons */
+
+button {
+    background-image: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8,
+        #3b82f6
+    );
+    background-size: 200% 200%;
+    background-position: 0% 50%;
+    transition: background-position 0.4s ease,
+                transform 0.25s ease,
+                box-shadow 0.3s ease;
+}
+
+button:hover {
+    background-position: 100% 50%;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+
+
+/* FORTIS - Premium Table Interactions */
+
+table tbody tr {
+    transition: background-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+table tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.12);
+    transform: scale(1.005);
+}
+
+table tbody td {
+    transition: color 0.25s ease;
+}
+
+
+
+
+
+
+/* FORTIS - Premium Notification Effects */
+
+.message-success {
+    box-shadow: 0 4px 18px rgba(34, 197, 94, 0.12);
+    border-left: 4px solid #22c55e;
+}
+
+.message-error {
+    box-shadow: 0 4px 18px rgba(239, 68, 68, 0.12);
+    border-left: 4px solid #ef4444;
+}
+
+.message-success,
+.message-error {
+    animation: fortisNotification 0.5s ease-out both;
+}
+
+@keyframes fortisNotification {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+
+
+/* FORTIS - Staggered Login Reveal */
+
+.premium-login .login-brand,
+.premium-login .login-heading,
+.premium-login .login-field,
+.premium-login form button,
+.premium-login .login-footer {
+    opacity: 0;
+    animation: fortisStaggerReveal 0.8s ease-out forwards;
+}
+
+.premium-login .login-brand {
+    animation-delay: 0.5s;
+}
+
+.premium-login .login-heading {
+    animation-delay: 0.8s;
+}
+
+.premium-login .login-field:nth-of-type(1) {
+    animation-delay: 1.1s;
+}
+
+.premium-login .login-field:nth-of-type(2) {
+    animation-delay: 1.35s;
+}
+
+.premium-login form button {
+    animation-delay: 1.6s;
+}
+
+.premium-login .login-footer {
+    animation-delay: 1.85s;
+}
+
+@keyframes fortisStaggerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* FORTIS - Ambient Background Animation */
+
+@keyframes fortisAmbient {
+    0% {
+        background-position: 0% 0%, 100% 100%, center;
+    }
+
+    50% {
+        background-position: 100% 30%, 0% 70%, center;
+    }
+
+    100% {
+        background-position: 30% 100%, 70% 0%, center;
+    }
+}

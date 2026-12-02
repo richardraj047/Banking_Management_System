@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | FORTIS</title>
+    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>FORTIS</h2>
+        <a href="/">Dashboard</a>
+        <a href="/customers/">Customers</a>
+        <a href="/accounts/">Accounts</a>
+        <a href="/transactions/" class="active">Transactions</a>
+        <a href="/deposit/">Deposit</a>
+        <a href="/withdraw/">Withdraw</a>
+        <a href="/transfer/">Transfer</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Transactions</h1>
+                <p>View all recorded banking transactions.</p>
+            </div>
+        </header>
+
+        <section class="transactions-section">
+
+            <h2>Transaction History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Source Account</th>
+                        <th>Destination Account</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.transaction_id }}</td>
+                        <td>{{ transaction.transaction_type }}</td>
+                        <td>
+                            {% if transaction.source_account %}
+                                {{ transaction.source_account.account_number }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if transaction.destination_account %}
+                                {{ transaction.destination_account.account_number }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>₹{{ transaction.amount }}</td>
+                        <td>{{ transaction.transaction_date|date:"d M Y, h:i A" }}</td>
+                        <td>
+                            <span class="status">
+                                {{ transaction.transaction_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No transactions found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
